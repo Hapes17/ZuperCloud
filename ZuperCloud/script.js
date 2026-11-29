@@ -1,107 +1,98 @@
 // =========================================
-// KONSTANTA & DATA SIMULASI CLOUD
+// CEK SESI LOGIN (AUTH GUARD)
 // =========================================
-const TOTAL_QUOTA = 500 * 1024 * 1024 * 1024; // 500 GB
-const DONUT_CIRCUMFERENCE = 2 * Math.PI * 56; // r = 56
+const SESSION_KEY = "zupercloud_session";
+const THEME_KEY = "zupercloud_theme";
+const currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
 
-let cloudItems = [
-    {
-        id: "fld-1",
-        parentId: null,
-        name: "Project Server & Jaringan",
-        type: "folder",
-        ext: "DIR",
-        sizeBytes: 0,
-        updatedAt: "29 Nov 2026",
-        starred: true,
-        shared: false,
-        trashed: false
-    },
-    {
-        id: "fld-2",
-        parentId: null,
-        name: "Backup Galeri HP",
-        type: "folder",
-        ext: "DIR",
-        sizeBytes: 0,
-        updatedAt: "28 Nov 2026",
-        starred: false,
-        shared: true,
-        trashed: false
-    },
-    {
-        id: "file-1",
-        parentId: null,
-        name: "Arsitektur_Private_Cloud.pdf",
-        type: "pdf",
-        ext: "PDF",
-        sizeBytes: 6.4 * 1024 * 1024,
-        updatedAt: "29 Nov 2026",
-        starred: true,
-        shared: true,
-        trashed: false
-    },
-    {
-        id: "file-2",
-        parentId: null,
-        name: "Backup_Container_Proxmox.tar.gz",
-        type: "archive",
-        ext: "GZ",
-        sizeBytes: 24.5 * 1024 * 1024 * 1024,
-        updatedAt: "27 Nov 2026",
-        starred: false,
-        shared: false,
-        trashed: false
-    },
-    {
-        id: "file-3",
-        parentId: null,
-        name: "Demo_ZuperCloud_4K.mp4",
-        type: "video",
-        ext: "MP4",
-        sizeBytes: 18.2 * 1024 * 1024 * 1024,
-        updatedAt: "26 Nov 2026",
-        starred: false,
-        shared: true,
-        trashed: false
-    },
-    {
-        id: "file-4",
-        parentId: null,
-        name: "Desain_UI_Dashboard.png",
-        type: "image",
-        ext: "PNG",
-        sizeBytes: 4.8 * 1024 * 1024,
-        updatedAt: "29 Nov 2026",
-        starred: true,
-        shared: false,
-        trashed: false
-    },
-    {
-        id: "file-5",
-        parentId: "fld-1",
-        name: "Skema_Database_MariaDB.sql",
-        type: "doc",
-        ext: "SQL",
-        sizeBytes: 1.4 * 1024 * 1024,
-        updatedAt: "29 Nov 2026",
-        starred: false,
-        shared: false,
-        trashed: false
-    },
-    {
-        id: "file-6",
-        parentId: "fld-2",
-        name: "Foto_Liburan_01.jpg",
-        type: "image",
-        ext: "JPG",
-        sizeBytes: 3.9 * 1024 * 1024,
-        updatedAt: "25 Nov 2026",
-        starred: true,
-        shared: false,
-        trashed: false
+if (!currentUser) {
+    window.location.href = "login.html";
+    throw new Error("Belum login, mengalihkan ke halaman login...");
+}
+
+// Kunci penyimpanan TERPISAH untuk setiap user
+const USER_FILES_KEY = `zupercloud_files_${currentUser.username}`;
+const USER_QUOTA_GB = currentUser.quotaGB || 50;
+const TOTAL_QUOTA = USER_QUOTA_GB * 1024 * 1024 * 1024;
+const DONUT_CIRCUMFERENCE = 2 * Math.PI * 56;
+
+// =========================================
+// MUAT DATA KHUSUS USER YANG SEDANG LOGIN
+// =========================================
+function getToday() {
+    return new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function getInitialFilesForUser(user) {
+    if (user.username === "admin") {
+        return [
+            {
+                id: "fld-1",
+                parentId: null,
+                name: "Project Server & Jaringan",
+                type: "folder",
+                ext: "DIR",
+                sizeBytes: 0,
+                updatedAt: "30 Nov 2026",
+                starred: true,
+                shared: false,
+                trashed: false
+            },
+            {
+                id: "file-1",
+                parentId: null,
+                name: "Arsitektur_ZuperCloud.pdf",
+                type: "pdf",
+                ext: "PDF",
+                sizeBytes: 6.4 * 1024 * 1024,
+                updatedAt: "30 Nov 2026",
+                starred: true,
+                shared: true,
+                trashed: false
+            }
+        ];
     }
-];
+
+    return [
+        {
+            id: `fld-home-${user.username}`,
+            parentId: null,
+            name: `Dokumen Pribadi (${user.username})`,
+            type: "folder",
+            ext: "DIR",
+            sizeBytes: 0,
+            updatedAt: getToday(),
+            starred: false,
+            shared: false,
+            trashed: false
+        }
+    ];
+}
+
+function loadUserFiles() {
+    const saved = localStorage.getItem(USER_FILES_KEY);
+    if (saved) {
+        try {
+            return JSON.parse(saved);
+        } catch {
+            return getInitialFilesForUser(currentUser);
+        }
+    }
+    const initial = getInitialFilesForUser(currentUser);
+    localStorage.setItem(USER_FILES_KEY, JSON.stringify(initial));
+    return initial;
+}
+
+function saveUserFiles() {
+    try {
+        const serializable = cloudItems.map(({ rawFile, ...rest }) => rest);
+        localStorage.setItem(USER_FILES_KEY, JSON.stringify(serializable));
+    } catch {
+        showToast("Memori browser penuh. Preview foto besar tidak disimpan permanen.");
+    }
+}
+
+let cloudItems = loadUserFiles();
 
 let state = {
     navFilter: "all",
@@ -111,7 +102,7 @@ let state = {
     viewMode: "grid",
     sortBy: "default",
     searchQuery: "",
-    modalMode: null, // 'newFolder' | 'rename'
+    modalMode: null,
     modalTargetId: null,
     contextTargetId: null
 };
@@ -136,6 +127,11 @@ const els = {
     searchInput: $("searchInput"),
     btnThemeToggle: $("btnThemeToggle"),
     btnToggleInspector: $("btnToggleInspector"),
+    btnLogout: $("btnLogout"),
+    profileAvatar: $("profileAvatar"),
+    profileName: $("profileName"),
+    profileRole: $("profileRole"),
+    inspectorQuotaTag: $("inspectorQuotaTag"),
     inspectorPanel: $("inspectorPanel"),
     inspectorOverview: $("inspectorOverview"),
     inspectorDetail: $("inspectorDetail"),
@@ -150,7 +146,6 @@ const els = {
     emptyState: $("emptyState"),
     badgeStarred: $("badgeStarred"),
     badgeTrash: $("badgeTrash"),
-    // Storage UI
     miniStorageFill: $("miniStorageFill"),
     miniStorageText: $("miniStorageText"),
     miniStoragePct: $("miniStoragePct"),
@@ -162,7 +157,6 @@ const els = {
     countDoc: $("countDoc"),
     countVideo: $("countVideo"),
     countArchive: $("countArchive"),
-    // Inspector Detail
     btnCloseDetail: $("btnCloseDetail"),
     detailThumbBox: $("detailThumbBox"),
     detailName: $("detailName"),
@@ -179,9 +173,7 @@ const els = {
     detailLocation: $("detailLocation"),
     detailStatus: $("detailStatus"),
     btnDetailDelete: $("btnDetailDelete"),
-    // Context Menu
     contextMenu: $("contextMenu"),
-    // Modals & Widgets
     inputModal: $("inputModal"),
     inputModalTitle: $("inputModalTitle"),
     inputModalLabel: $("inputModalLabel"),
@@ -204,10 +196,33 @@ const els = {
 };
 
 // =========================================
+// INISIALISASI PROFIL & TEMA USER
+// =========================================
+function initUserProfileUI() {
+    const initials = currentUser.fullname
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+
+    if (els.profileAvatar) els.profileAvatar.textContent = initials || "US";
+    if (els.profileName) els.profileName.textContent = currentUser.fullname;
+    if (els.profileRole) els.profileRole.textContent = `@${currentUser.username}`;
+    if (els.inspectorQuotaTag) els.inspectorQuotaTag.textContent = `KUOTA ${USER_QUOTA_GB} GB`;
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    els.btnThemeToggle.innerHTML = savedTheme === "dark"
+        ? `<i class="fa-solid fa-sun"></i>`
+        : `<i class="fa-solid fa-moon"></i>`;
+}
+
+// =========================================
 // HELPER FUNCTIONS
 // =========================================
 function formatBytes(bytes) {
-    if (!bytes) return "—";
+    if (!bytes) return "0 B";
     const units = ["B", "KB", "MB", "GB", "TB"];
     const i = Math.floor(Math.log(bytes) / Math.log(1024));
     return `${(bytes / Math.pow(1024, i)).toFixed(i >= 2 ? 1 : 0)} ${units[i]}`;
@@ -239,10 +254,6 @@ function getIcon(type) {
     return icons[type] || "fa-regular fa-file";
 }
 
-function getToday() {
-    return new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
-}
-
 function showToast(msg) {
     const div = document.createElement("div");
     div.className = "toast";
@@ -254,6 +265,19 @@ function showToast(msg) {
         div.style.transition = "all 0.25s ease";
         setTimeout(() => div.remove(), 250);
     }, 2600);
+}
+
+function readImageAsDataURL(file) {
+    return new Promise((resolve) => {
+        if (file.size > 1.5 * 1024 * 1024) {
+            resolve(null);
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+    });
 }
 
 // =========================================
@@ -285,23 +309,20 @@ function updateAnalytics() {
     });
 
     const pct = Math.min((totalBytes / TOTAL_QUOTA) * 100, 100);
-    els.miniStorageFill.style.width = `${Math.max(pct, 2)}%`;
-    els.miniStorageText.textContent = `${formatBytes(totalBytes)} / 500 GB`;
+    els.miniStorageFill.style.width = `${totalBytes > 0 ? Math.max(pct, 2) : 0}%`;
+    els.miniStorageText.textContent = `${formatBytes(totalBytes)} / ${USER_QUOTA_GB} GB`;
     els.miniStoragePct.textContent = `${pct.toFixed(1)}%`;
 
-    // SVG Donut Animation
     const offset = DONUT_CIRCUMFERENCE - (pct / 100) * DONUT_CIRCUMFERENCE;
     els.donutArc.style.strokeDashoffset = offset;
     els.donutPercent.textContent = `${pct.toFixed(1)}%`;
 
-    // Category Counts
     els.countAll.textContent = `${active.length} item`;
     els.countImage.textContent = `${groups.image.count} file`;
     els.countDoc.textContent = `${groups.doc.count} file`;
     els.countVideo.textContent = `${groups.video.count} file`;
     els.countArchive.textContent = `${groups.archive.count} file`;
 
-    // Breakdown list in right panel
     els.storageBreakdown.innerHTML = Object.values(groups).map(g => `
         <div class="bd-item">
             <div class="bd-left">
@@ -331,7 +352,7 @@ function renderBreadcrumbs() {
 
     const rootBtn = document.createElement("button");
     rootBtn.className = "crumb-btn";
-    rootBtn.textContent = "Cloud Utama";
+    rootBtn.textContent = `Ruang @${currentUser.username}`;
     rootBtn.onclick = () => { state.currentFolderId = null; state.selectedId = null; renderAll(); };
     els.breadcrumbContainer.appendChild(rootBtn);
 
@@ -407,12 +428,12 @@ function renderInspector() {
     els.detailDate.textContent = item.updatedAt;
 
     const parent = cloudItems.find(i => i.id === item.parentId);
-    els.detailLocation.textContent = parent ? parent.name : "Cloud Utama";
+    els.detailLocation.textContent = parent ? parent.name : `/${currentUser.username}`;
     els.detailStatus.textContent = item.shared ? "Publik Aktif" : "Pribadi";
 
     els.detailShareToggle.checked = item.shared;
     els.shareLinkBox.classList.toggle("hidden", !item.shared);
-    els.detailShareUrl.value = `https://cloud.Zuper.id/s/${item.id}`;
+    els.detailShareUrl.value = `https://cloud.zupercloud.id/u/${currentUser.username}/${item.id}`;
 }
 
 function renderAll() {
@@ -485,7 +506,6 @@ function renderAll() {
                 </div>
             `;
 
-            // Klik 1x = Pilih item & tampilkan di Inspector
             card.addEventListener("click", (e) => {
                 const actBtn = e.target.closest("[data-act]");
                 if (actBtn) {
@@ -500,10 +520,8 @@ function renderAll() {
                 }
             });
 
-            // Klik 2x = Buka Folder atau Lightbox Preview
             card.addEventListener("dblclick", () => openItem(item));
 
-            // Klik Kanan = Context Menu
             card.addEventListener("contextmenu", (e) => {
                 e.preventDefault();
                 if (item.trashed) return;
@@ -559,7 +577,7 @@ function runItemAction(action, id) {
         showToast(`"${item.name}" dihapus permanen.`);
     } else if (action === "share") {
         item.shared = true;
-        const url = `https://cloud.Zuper.id/s/${item.id}`;
+        const url = `https://cloud.zupercloud.id/u/${currentUser.username}/${item.id}`;
         navigator.clipboard?.writeText(url).catch(() => {});
         showToast(`Link disalin: ${url}`);
     } else if (action === "rename") {
@@ -569,54 +587,59 @@ function runItemAction(action, id) {
         openItem(item);
         return;
     }
+    saveUserFiles();
     renderAll();
 }
 
-function uploadFilesWithProgress(fileList) {
+async function uploadFilesWithProgress(fileList) {
     const files = Array.from(fileList);
     if (!files.length) return;
 
     els.uploadWidget.classList.remove("hidden");
     els.uwFileName.textContent = files.length === 1 ? files[0].name : `${files.length} file dipilih`;
-    let progress = 0;
 
+    const preparedItems = [];
+    for (const file of files) {
+        const type = detectType(file.name);
+        const previewUrl = type === "image" ? await readImageAsDataURL(file) : null;
+        preparedItems.push({
+            id: `file-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            parentId: state.navFilter === "all" ? state.currentFolderId : null,
+            name: file.name,
+            type,
+            ext: getExt(file.name),
+            sizeBytes: file.size,
+            updatedAt: getToday(),
+            starred: false,
+            shared: false,
+            trashed: false,
+            previewUrl,
+            rawFile: file
+        });
+    }
+
+    let progress = 0;
     const timer = setInterval(() => {
-        progress += Math.floor(Math.random() * 24) + 14;
+        progress += Math.floor(Math.random() * 25) + 18;
         if (progress >= 100) {
             progress = 100;
             clearInterval(timer);
 
-            files.forEach(file => {
-                const type = detectType(file.name);
-                cloudItems.unshift({
-                    id: `file-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                    parentId: state.navFilter === "all" ? state.currentFolderId : null,
-                    name: file.name,
-                    type,
-                    ext: getExt(file.name),
-                    sizeBytes: file.size,
-                    updatedAt: getToday(),
-                    starred: false,
-                    shared: false,
-                    trashed: false,
-                    previewUrl: type === "image" ? URL.createObjectURL(file) : null,
-                    rawFile: file
-                });
-            });
+            preparedItems.forEach(item => cloudItems.unshift(item));
+            saveUserFiles();
 
             setTimeout(() => {
                 els.uploadWidget.classList.add("hidden");
                 els.uwBar.style.width = "0%";
                 renderAll();
-                showToast(`${files.length} file berhasil diunggah.`);
-            }, 350);
+                showToast(`${files.length} file disimpan ke ruang @${currentUser.username}.`);
+            }, 300);
         }
         els.uwBar.style.width = `${progress}%`;
         els.uwPercent.textContent = `${progress}%`;
-    }, 90);
+    }, 80);
 }
 
-// Input Modal (New Folder / Rename)
 function openInputModal(mode, targetId = null) {
     state.modalMode = mode;
     state.modalTargetId = targetId;
@@ -668,10 +691,10 @@ function submitInputModal() {
     }
 
     els.inputModal.classList.add("hidden");
+    saveUserFiles();
     renderAll();
 }
 
-// Lightbox Preview
 function openPreviewLightbox(item) {
     els.previewTitle.textContent = item.name;
     els.previewSubtitle.textContent = `${formatBytes(item.sizeBytes)} • Diperbarui ${item.updatedAt}`;
@@ -700,16 +723,19 @@ function downloadItem(item) {
         a.href = URL.createObjectURL(item.rawFile);
         a.download = item.name;
         a.click();
+    } else if (item.previewUrl) {
+        const a = document.createElement("a");
+        a.href = item.previewUrl;
+        a.download = item.name;
+        a.click();
     }
     showToast(`Mengunduh "${item.name}"...`);
 }
 
 function showContextMenu(x, y) {
     els.contextMenu.classList.remove("hidden");
-    const menuW = 205;
-    const menuH = 220;
-    els.contextMenu.style.left = `${Math.min(x, window.innerWidth - menuW)}px`;
-    els.contextMenu.style.top = `${Math.min(y, window.innerHeight - menuH)}px`;
+    els.contextMenu.style.left = `${Math.min(x, window.innerWidth - 205)}px`;
+    els.contextMenu.style.top = `${Math.min(y, window.innerHeight - 220)}px`;
 }
 
 function hideContextMenu() {
@@ -724,6 +750,13 @@ function syncActiveButtons() {
 // =========================================
 // EVENT LISTENERS
 // =========================================
+if (els.btnLogout) {
+    els.btnLogout.addEventListener("click", () => {
+        localStorage.removeItem(SESSION_KEY);
+        window.location.href = "login.html";
+    });
+}
+
 els.navLinks.forEach(btn => {
     btn.addEventListener("click", () => {
         state.navFilter = btn.dataset.filter;
@@ -752,7 +785,6 @@ els.searchInput.addEventListener("input", (e) => {
     renderAll();
 });
 
-// Shortcut Ctrl + K untuk Search
 document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -765,17 +797,16 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-// Theme Switcher (Dark / Light)
 els.btnThemeToggle.addEventListener("click", () => {
     const html = document.documentElement;
-    const isDark = html.getAttribute("data-theme") === "dark";
-    html.setAttribute("data-theme", isDark ? "light" : "dark");
-    els.btnThemeToggle.innerHTML = isDark
-        ? `<i class="fa-solid fa-moon"></i>`
-        : `<i class="fa-solid fa-sun"></i>`;
+    const nextTheme = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", nextTheme);
+    localStorage.setItem(THEME_KEY, nextTheme);
+    els.btnThemeToggle.innerHTML = nextTheme === "dark"
+        ? `<i class="fa-solid fa-sun"></i>`
+        : `<i class="fa-solid fa-moon"></i>`;
 });
 
-// Toggle Inspector Panel
 els.btnToggleInspector.addEventListener("click", () => {
     if (window.innerWidth <= 1180) {
         els.inspectorPanel.classList.toggle("mobile-open");
@@ -784,7 +815,6 @@ els.btnToggleInspector.addEventListener("click", () => {
     }
 });
 
-// Sort & View Toggle
 els.sortSelect.addEventListener("change", (e) => { state.sortBy = e.target.value; renderAll(); });
 els.btnGridView.addEventListener("click", () => {
     state.viewMode = "grid";
@@ -799,7 +829,6 @@ els.btnListView.addEventListener("click", () => {
     renderAll();
 });
 
-// Upload & Full-Window Drag-and-Drop
 els.btnUploadTrigger.addEventListener("click", () => els.fileInput.click());
 els.fileInput.addEventListener("change", (e) => {
     uploadFilesWithProgress(e.target.files);
@@ -827,7 +856,6 @@ window.addEventListener("drop", (e) => {
     if (e.dataTransfer.files.length) uploadFilesWithProgress(e.dataTransfer.files);
 });
 
-// Inspector Detail Buttons
 els.btnCloseDetail.addEventListener("click", () => {
     state.selectedId = null;
     els.inspectorPanel.classList.remove("mobile-open");
@@ -842,6 +870,7 @@ els.detailShareToggle.addEventListener("change", (e) => {
     const item = cloudItems.find(i => i.id === state.selectedId);
     if (!item) return;
     item.shared = e.target.checked;
+    saveUserFiles();
     renderAll();
     showToast(item.shared ? "Akses publik diaktifkan." : "Akses publik dinonaktifkan.");
 });
@@ -851,7 +880,6 @@ els.btnCopyShareUrl.addEventListener("click", () => {
     showToast("Link publik berhasil disalin.");
 });
 
-// Context Menu Actions
 els.contextMenu.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-ctx]");
     if (!btn) return;
@@ -860,10 +888,10 @@ els.contextMenu.addEventListener("click", (e) => {
 });
 window.addEventListener("click", hideContextMenu);
 
-// Empty Trash & Modals
 els.btnEmptyTrash.addEventListener("click", () => {
     cloudItems = cloudItems.filter(i => !i.trashed);
     state.selectedId = null;
+    saveUserFiles();
     renderAll();
     showToast("Sampah telah dikosongkan.");
 });
@@ -878,7 +906,6 @@ els.btnClosePreview.addEventListener("click", () => els.previewModal.classList.a
 els.btnModalShare.addEventListener("click", () => runItemAction("share", state.selectedId));
 els.btnModalDownload.addEventListener("click", () => downloadItem(cloudItems.find(i => i.id === state.selectedId)));
 
-// Mobile Sidebar
 els.menuToggleBtn.addEventListener("click", () => {
     els.sidebar.classList.add("open");
     els.sidebarOverlay.classList.add("active");
@@ -892,5 +919,6 @@ els.sidebarOverlay.addEventListener("click", () => {
     els.sidebarOverlay.classList.remove("active");
 });
 
-// Render Awal
+// Jalankan Inisialisasi
+initUserProfileUI();
 renderAll();

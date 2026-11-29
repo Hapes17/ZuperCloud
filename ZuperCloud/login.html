@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — ZuperCloud Private Storage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <!-- Ambient Glow Background -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Tombol Ganti Tema -->
+    <button id="btnThemeToggle" class="theme-float-btn" title="Ganti Tema (Dark / Light)">
+        <i class="fa-solid fa-sun"></i>
+    </button>
+
+    <main class="auth-wrapper">
+        <section class="auth-card">
+            <!-- Header Brand -->
+            <div class="auth-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <div>
+                    <h1>Zuper<span>Cloud</span></h1>
+                    <small>PRO NODE • v1.0</small>
+                </div>
+            </div>
+
+            <p class="auth-subtitle">Akses ruang penyimpanan pribadi Anda secara aman dan terpisah.</p>
+
+            <!-- Tab Switcher Login / Register -->
+            <div class="auth-tabs" role="tablist">
+                <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
+                <button id="tabRegister" class="auth-tab" type="button">Daftar Akun</button>
+            </div>
+
+            <!-- Pesan Alert Error / Sukses -->
+            <div id="authAlert" class="auth-alert hidden"></div>
+
+            <!-- Form Login -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <div class="input-wrap">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Masukkan username" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password" required autocomplete="current-password">
+                        <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Lihat password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Masuk ke Cloud</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="demo-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <strong>Akun bawaan siap pakai:</strong>
+                        <span>Username: <code>admin</code> • Password: <code>123456</code></span>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Form Daftar Akun Baru -->
+            <form id="registerForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="regFullname">Nama Lengkap</label>
+                    <div class="input-wrap">
+                        <i class="fa-regular fa-id-card"></i>
+                        <input type="text" id="regFullname" placeholder="Contoh: Budi Santoso" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsername">Username (untuk ruang folder pribadi)</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-at"></i>
+                        <input type="text" id="regUsername" placeholder="Contoh: budi01 (tanpa spasi)" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required minlength="6">
+                        <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Lihat password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Buat Ruang Cloud Pribadi</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <footer class="auth-footer">
+                <span><span class="pulse-dot"></span> Isolated User Storage Active</span>
+                <span class="mono">AES-Ready</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

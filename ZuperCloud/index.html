@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZuperCloud Pro — Private Cloud Workspace</title>
+    <title>ZuperCloud — Private Cloud Workspace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
                     </div>
                     <div class="brand-meta">
                         <h1>Zuper<span>Cloud</span></h1>
-                        <small>PRO NODE • v2.0</small>
+                        <small>PRO NODE • v1.0</small>
                     </div>
                 </div>
                 <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Tutup Menu">
@@ -129,18 +129,21 @@
                         <i class="fa-solid fa-circle-info"></i>
                     </button>
                     <div class="profile-chip">
-                        <div class="profile-avatar">HP</div>
+                        <div id="profileAvatar" class="profile-avatar">AD</div>
                         <div class="profile-text">
-                            <strong>Admin Cloud</strong>
-                            <span>Storage Owner</span>
+                            <strong id="profileName">Admin Cloud</strong>
+                            <span id="profileRole">@admin</span>
                         </div>
                     </div>
+                    <button id="btnLogout" class="icon-btn btn-logout" title="Keluar Akun">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
                 </div>
             </header>
 
             <!-- Konten Scrollable -->
             <div class="stage-scroll">
-                <!-- Banner Ringkas + Filter Kategori Interaktif -->
+                <!-- Filter Kategori Interaktif -->
                 <section class="category-strip" aria-label="Filter Kategori">
                     <button class="cat-card active" data-cat="all">
                         <div class="cat-icon c-all"><i class="fa-solid fa-border-all"></i></div>
@@ -230,11 +233,11 @@
 
         <!-- ================= PANEL INSPEKTOR KANAN ================= -->
         <aside id="inspectorPanel" class="inspector-panel">
-            <!-- Mode 1: Ringkasan Storage (Saat tidak ada file dipilih) -->
+            <!-- Mode 1: Ringkasan Storage -->
             <div id="inspectorOverview" class="inspector-content">
                 <div class="inspector-header">
                     <h3>Analitik Storage</h3>
-                    <span class="mono-tag">HDD 500 GB</span>
+                    <span id="inspectorQuotaTag" class="mono-tag">KUOTA 500 GB</span>
                 </div>
 
                 <div class="donut-wrapper">
@@ -248,9 +251,7 @@
                     </div>
                 </div>
 
-                <div class="breakdown-list" id="storageBreakdown">
-                    <!-- Diisi otomatis via JS -->
-                </div>
+                <div class="breakdown-list" id="storageBreakdown"></div>
 
                 <div class="tip-box">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -322,7 +323,7 @@
                     </div>
                     <div class="meta-row">
                         <span>Status</span>
-                        <strong id="detailStatus">Tersinkronisasi</strong>
+                        <strong id="detailStatus">Pribadi</strong>
                     </div>
                 </div>
 
