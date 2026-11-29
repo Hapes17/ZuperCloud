@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZuperCloud Pro — Private Cloud Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Efek Ambient Glow Background -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Full-Window Drag & Drop Overlay -->
+    <div id="globalDropOverlay" class="global-drop-overlay hidden">
+        <div class="drop-overlay-box">
+            <div class="drop-pulse">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h2>Lepaskan File untuk Upload</h2>
+            <p>File akan otomatis tersimpan ke folder aktif Anda</p>
+        </div>
+    </div>
+
+    <!-- Overlay Sidebar Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="app-shell">
+        <!-- ================= SIDEBAR KIRI ================= -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div class="brand-meta">
+                        <h1>Zuper<span>Cloud</span></h1>
+                        <small>PRO NODE • v2.0</small>
+                    </div>
+                </div>
+                <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Tutup Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="quick-actions">
+                <button id="btnUploadTrigger" class="btn btn-glow btn-full">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Upload File</span>
+                </button>
+                <button id="btnNewFolder" class="btn btn-glass btn-full">
+                    <i class="fa-solid fa-folder-plus"></i>
+                    <span>Folder Baru</span>
+                </button>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+
+            <nav class="nav-section">
+                <span class="nav-heading">WORKSPACE</span>
+                <button class="nav-link active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Semua File</span>
+                </button>
+                <button class="nav-link" data-filter="recent">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Terbaru</span>
+                </button>
+                <button class="nav-link" data-filter="starred">
+                    <i class="fa-regular fa-star"></i>
+                    <span>Berbintang</span>
+                    <span id="badgeStarred" class="nav-pill">0</span>
+                </button>
+                <button class="nav-link" data-filter="shared">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Dibagikan</span>
+                </button>
+
+                <span class="nav-heading mt-16">SISTEM</span>
+                <button class="nav-link nav-trash" data-filter="trash">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Sampah</span>
+                    <span id="badgeTrash" class="nav-pill pill-danger hidden">0</span>
+                </button>
+            </nav>
+
+            <!-- Mini Server Status -->
+            <div class="server-pill">
+                <div class="server-row">
+                    <div class="server-status">
+                        <span class="pulse-dot"></span>
+                        <strong>Node Proxmox</strong>
+                    </div>
+                    <span class="mono-tag">1 Gbps</span>
+                </div>
+                <div class="mini-bar-track">
+                    <div id="miniStorageFill" class="mini-bar-fill"></div>
+                </div>
+                <div class="server-row muted">
+                    <span id="miniStorageText">0 GB / 500 GB</span>
+                    <span id="miniStoragePct">0%</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= AREA UTAMA TENGAH ================= -->
+        <main class="main-stage">
+            <!-- Topbar Glass -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggleBtn" class="icon-btn mobile-only" aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Cari dokumen, foto, video... (Ctrl + K)">
+                        <kbd class="kbd-hint">Ctrl K</kbd>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button id="btnThemeToggle" class="icon-btn" title="Ganti Tema (Dark / Light)">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <button id="btnToggleInspector" class="icon-btn" title="Tampilkan / Sembunyikan Panel Info">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                    <div class="profile-chip">
+                        <div class="profile-avatar">HP</div>
+                        <div class="profile-text">
+                            <strong>Admin Cloud</strong>
+                            <span>Storage Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Konten Scrollable -->
+            <div class="stage-scroll">
+                <!-- Banner Ringkas + Filter Kategori Interaktif -->
+                <section class="category-strip" aria-label="Filter Kategori">
+                    <button class="cat-card active" data-cat="all">
+                        <div class="cat-icon c-all"><i class="fa-solid fa-border-all"></i></div>
+                        <div class="cat-info">
+                            <strong>Semua</strong>
+                            <span id="countAll">0 item</span>
+                        </div>
+                    </button>
+                    <button class="cat-card" data-cat="image">
+                        <div class="cat-icon c-img"><i class="fa-regular fa-image"></i></div>
+                        <div class="cat-info">
+                            <strong>Gambar</strong>
+                            <span id="countImage">0 file</span>
+                        </div>
+                    </button>
+                    <button class="cat-card" data-cat="doc">
+                        <div class="cat-icon c-doc"><i class="fa-regular fa-file-lines"></i></div>
+                        <div class="cat-info">
+                            <strong>Dokumen</strong>
+                            <span id="countDoc">0 file</span>
+                        </div>
+                    </button>
+                    <button class="cat-card" data-cat="video">
+                        <div class="cat-icon c-vid"><i class="fa-solid fa-play"></i></div>
+                        <div class="cat-info">
+                            <strong>Video</strong>
+                            <span id="countVideo">0 file</span>
+                        </div>
+                    </button>
+                    <button class="cat-card" data-cat="archive">
+                        <div class="cat-icon c-arc"><i class="fa-regular fa-file-zipper"></i></div>
+                        <div class="cat-info">
+                            <strong>Arsip</strong>
+                            <span id="countArchive">0 file</span>
+                        </div>
+                    </button>
+                </section>
+
+                <!-- Toolbar Navigasi Folder, Sortir & Mode View -->
+                <div class="explorer-toolbar">
+                    <div class="explorer-heading">
+                        <div id="breadcrumbContainer" class="breadcrumbs"></div>
+                        <div class="title-line">
+                            <h2 id="sectionTitle">Semua File</h2>
+                            <span id="itemCountBadge" class="count-badge">0 item</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <button id="btnEmptyTrash" class="btn btn-danger-soft hidden">
+                            <i class="fa-solid fa-broom"></i> Kosongkan
+                        </button>
+
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-arrow-down-wide-short"></i>
+                            <select id="sortSelect" aria-label="Urutkan File">
+                                <option value="default">Urut: Default</option>
+                                <option value="name">Nama (A–Z)</option>
+                                <option value="size">Ukuran Terbesar</option>
+                            </select>
+                        </div>
+
+                        <div class="view-toggle">
+                            <button id="btnGridView" class="vt-btn active" title="Tampilan Grid">
+                                <i class="fa-solid fa-grip"></i>
+                            </button>
+                            <button id="btnListView" class="vt-btn" title="Tampilan Daftar">
+                                <i class="fa-solid fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid / List File -->
+                <section id="fileContainer" class="file-grid"></section>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-graphic">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <h3>Ruang Ini Masih Kosong</h3>
+                    <p>Tarik file langsung ke jendela ini atau klik tombol <strong>Upload File</strong> di kiri.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================= PANEL INSPEKTOR KANAN ================= -->
+        <aside id="inspectorPanel" class="inspector-panel">
+            <!-- Mode 1: Ringkasan Storage (Saat tidak ada file dipilih) -->
+            <div id="inspectorOverview" class="inspector-content">
+                <div class="inspector-header">
+                    <h3>Analitik Storage</h3>
+                    <span class="mono-tag">HDD 500 GB</span>
+                </div>
+
+                <div class="donut-wrapper">
+                    <svg class="donut-svg" viewBox="0 0 140 140">
+                        <circle class="donut-bg" cx="70" cy="70" r="56"></circle>
+                        <circle id="donutArc" class="donut-fill" cx="70" cy="70" r="56"></circle>
+                    </svg>
+                    <div class="donut-center">
+                        <strong id="donutPercent">0%</strong>
+                        <span>Terpakai</span>
+                    </div>
+                </div>
+
+                <div class="breakdown-list" id="storageBreakdown">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+
+                <div class="tip-box">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <p><strong>Tips Pro:</strong> Klik 1x file untuk inspeksi detail, klik 2x untuk membuka, atau <strong>klik kanan</strong> untuk menu cepat.</p>
+                </div>
+            </div>
+
+            <!-- Mode 2: Detail File Terpilih -->
+            <div id="inspectorDetail" class="inspector-content hidden">
+                <div class="inspector-header">
+                    <h3>Detail Item</h3>
+                    <button id="btnCloseDetail" class="icon-btn sm" title="Tutup Detail">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="detailThumbBox" class="detail-thumb-box"></div>
+
+                <div class="detail-title-block">
+                    <h4 id="detailName">Nama File</h4>
+                    <span id="detailTypeBadge" class="type-pill">PDF</span>
+                </div>
+
+                <div class="detail-actions-row">
+                    <button id="btnDetailOpen" class="btn btn-glow btn-sm">
+                        <i class="fa-regular fa-eye"></i> Buka
+                    </button>
+                    <button id="btnDetailDownload" class="btn btn-glass btn-sm">
+                        <i class="fa-solid fa-download"></i> Unduh
+                    </button>
+                    <button id="btnDetailRename" class="icon-btn sm" title="Ubah Nama">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </button>
+                </div>
+
+                <!-- Toggle Share Link -->
+                <div class="share-card">
+                    <div class="share-row">
+                        <div>
+                            <strong>Akses Publik</strong>
+                            <small>Izinkan unduh lewat tautan</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="detailShareToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div id="shareLinkBox" class="share-link-box hidden">
+                        <input type="text" id="detailShareUrl" readonly>
+                        <button id="btnCopyShareUrl" class="icon-btn sm" title="Salin Link">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Metadata -->
+                <div class="meta-table">
+                    <div class="meta-row">
+                        <span>Ukuran</span>
+                        <strong id="detailSize" class="mono">—</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Diperbarui</span>
+                        <strong id="detailDate">—</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Lokasi</span>
+                        <strong id="detailLocation">Cloud Utama</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Status</span>
+                        <strong id="detailStatus">Tersinkronisasi</strong>
+                    </div>
+                </div>
+
+                <button id="btnDetailDelete" class="btn btn-danger-soft btn-full mt-auto">
+                    <i class="fa-regular fa-trash-can"></i> Pindahkan ke Sampah
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ================= CUSTOM CONTEXT MENU (KLIK KANAN) ================= -->
+    <div id="contextMenu" class="context-menu hidden">
+        <button class="ctx-item" data-ctx="open"><i class="fa-regular fa-eye"></i> Buka / Pratinjau</button>
+        <button class="ctx-item" data-ctx="rename"><i class="fa-regular fa-pen-to-square"></i> Ubah Nama</button>
+        <button class="ctx-item" data-ctx="star"><i class="fa-regular fa-star"></i> Tandai Berbintang</button>
+        <button class="ctx-item" data-ctx="share"><i class="fa-solid fa-link"></i> Salin Link Publik</button>
+        <div class="ctx-divider"></div>
+        <button class="ctx-item danger" data-ctx="trash"><i class="fa-regular fa-trash-can"></i> Pindah ke Sampah</button>
+    </div>
+
+    <!-- ================= MODAL INPUT (FOLDER BARU / RENAME) ================= -->
+    <div id="inputModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="inputModalTitle">Folder Baru</h3>
+                <button id="btnCloseInputModal" class="icon-btn sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <label id="inputModalLabel" for="modalTextInput" class="input-label">Nama Folder</label>
+                <input type="text" id="modalTextInput" class="text-input" autocomplete="off">
+            </div>
+            <div class="modal-footer">
+                <button id="btnCancelInputModal" class="btn btn-glass">Batal</button>
+                <button id="btnConfirmInputModal" class="btn btn-glow">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL FULL PREVIEW (LIGHTBOX) ================= -->
+    <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div class="preview-head-info">
+                    <h3 id="previewTitle">Nama File</h3>
+                    <span id="previewSubtitle">Ukuran • Tanggal</span>
+                </div>
+                <button id="btnClosePreview" class="icon-btn sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="previewStage" class="preview-stage"></div>
+            <div class="modal-footer">
+                <button id="btnModalShare" class="btn btn-glass">
+                    <i class="fa-solid fa-link"></i> Salin Link
+                </button>
+                <button id="btnModalDownload" class="btn btn-glow">
+                    <i class="fa-solid fa-download"></i> Unduh File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= UPLOAD PROGRESS WIDGET & TOAST ================= -->
+    <div id="uploadWidget" class="upload-widget hidden">
+        <div class="uw-header">
+            <span><i class="fa-solid fa-cloud-arrow-up"></i> Mengunggah ke Server...</span>
+            <span id="uwPercent" class="mono">0%</span>
+        </div>
+        <div class="uw-track"><div id="uwBar" class="uw-fill"></div></div>
+        <small id="uwFileName">Mempersiapkan file...</small>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
