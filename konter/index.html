@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGBI CELL — Voucher Kuota, Top Up, Aksesoris & Service HP Sidoarjo</title>
+  <meta
+    name="description"
+    content="Konter AGBI CELL di Lemahputro, Sidoarjo. Jual voucher kuota Tri, Telkomsel, Axis, IM3, top up saldo digital, aksesoris HP, all payment, serta service hardware & software Android/iPhone."
+  />
+  <meta name="theme-color" content="#0E1726" />
+
+  <!-- Tipografi editorial & utilitarian (bukan Poppins/Inter standar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP UTILITY / NAV -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Beranda AGBI CELL">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-width="2" />
+          <path d="M9 20L14 8L19 20" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          <line x1="10.8" y1="16" x2="17.2" y2="16" stroke="#A8763E" stroke-width="2" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AGBI CELL</span>
+          <span class="brand-sub">Lemahputro · Sidoarjo</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <a href="#voucher">Voucher</a>
+        <a href="#topup">Top Up</a>
+        <a href="#aksesoris">Aksesoris</a>
+        <a href="#service">Service &amp; Software</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill" id="openStatusBadge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="openStatusText">Cek jam buka</span>
+        </span>
+
+        <button class="cart-trigger" id="cartToggleBtn" type="button" aria-label="Buka daftar pesanan">
+          <span>Draft</span>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="mobileMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="siteNav"
+          aria-label="Buka menu navigasi"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: EDITORIAL SPLIT -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Lemahputro, Sidoarjo &nbsp;·&nbsp; Buka 08.00 – 21.00 WIB</p>
+          <h1>Kebutuhan seluler harian, servis Android &amp; iPhone, tanpa buang waktu.</h1>
+          <p class="lead">
+            Stok fisik voucher kuota <strong>Tri, Telkomsel, Axis, dan IM3</strong> siap gosok di tempat.
+            Melayani top up saldo digital, aksesoris harian, perbaikan hardware, sampai urusan software dengan metode <strong>all payment</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#voucher" class="btn btn-primary">Lihat Board Voucher</a>
+            <a href="#service" class="btn btn-outline">Cek Estimasi Service</a>
+          </div>
+
+          <dl class="hero-index">
+            <div>
+              <dt>01 · Voucher Fisik</dt>
+              <dd>Tri, Telkomsel, Axis, IM3</dd>
+            </div>
+            <div>
+              <dt>02 · Teknisi &amp; Software</dt>
+              <dd>Android &amp; iPhone, cek awal gratis</dd>
+            </div>
+            <div>
+              <dt>03 · Transaksi</dt>
+              <dd>Tunai, QRIS, Bank &amp; E-Wallet</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="photo-frame ratio-portrait" data-placeholder="assets/hero-konter.webp · Foto asli etalase & meja kerja (4:5)">
+            <img
+              src="assets/hero-konter.webp"
+              alt="Etalase konter dan meja teknisi AGBI CELL di Lemahputro, Sidoarjo"
+              width="640"
+              height="800"
+              loading="eager"
+              onerror="this.parentElement.classList.add('is-empty')"
+            />
+          </figure>
+
+          <aside class="hero-ticket" aria-label="Ringkasan operasional konter">
+            <div class="ticket-row">
+              <span class="ticket-label">Pembayaran</span>
+              <span class="ticket-val">All Payment / QRIS</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">Ganti LCD / Baterai</span>
+              <span class="ticket-val">~45–90 menit*</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">Software &amp; Flash</span>
+              <dd class="ticket-val">Sesuai kondisi unit</dd>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOUCHER BOARD -->
+    <section class="section" id="voucher">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Papan Harga · Diperbarui Berkala</p>
+            <h2>Voucher Kuota 4 Operator</h2>
+          </div>
+          <p class="section-note">
+            Pilih operator atau ketik kebutuhan kuota. Harga dapat berubah mengikuti kebijakan operator—tambahkan ke draft untuk konfirmasi stok sebelum datang.
+          </p>
+        </div>
+
+        <div class="board-toolbar">
+          <div class="tab-group" id="voucherTabs" role="tablist" aria-label="Filter operator voucher">
+            <button type="button" class="tab-btn is-active" data-op="all" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="tab-btn" data-op="tri" role="tab" aria-selected="false">
+              <span class="op-dot op-tri"></span>Tri (3)
+            </button>
+            <button type="button" class="tab-btn" data-op="telkomsel" role="tab" aria-selected="false">
+              <span class="op-dot op-telkomsel"></span>Telkomsel
+            </button>
+            <button type="button" class="tab-btn" data-op="axis" role="tab" aria-selected="false">
+              <span class="op-dot op-axis"></span>Axis
+            </button>
+            <button type="button" class="tab-btn" data-op="im3" role="tab" aria-selected="false">
+              <span class="op-dot op-im3"></span>IM3
+            </button>
+          </div>
+
+          <div class="search-field">
+            <label for="voucherSearch" class="sr-only">Cari paket voucher</label>
+            <input
+              type="search"
+              id="voucherSearch"
+              placeholder="Cari kuota, mis. 10 GB atau 30 hari..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="ledger-wrap">
+          <div class="ledger-head" aria-hidden="true">
+            <span>Operator &amp; Paket</span>
+            <span>Kuota / Aktif</span>
+            <span>Cakupan</span>
+            <span class="align-right">Kisaran</span>
+            <span class="align-right">Aksi</span>
+          </div>
+          <div class="ledger-body" id="voucherList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP UP DIGITAL & ALL PAYMENT -->
+    <section class="section section-alt" id="topup">
+      <div class="container split-grid">
+        <div>
+          <div class="section-head tight">
+            <p class="eyebrow">Kasir Digital</p>
+            <h2>Top Up Saldo &amp; E-Wallet</h2>
+            <p class="section-note">
+              Hitung cepat perkiraan total bayar sebelum transaksi. Biaya admin ditampilkan terbuka di depan.
+            </p>
+          </div>
+
+          <div class="calculator-card">
+            <div class="form-row">
+              <label for="topupProvider">Pilih Layanan</label>
+              <select id="topupProvider">
+                <option value="DANA">DANA</option>
+                <option value="OVO">OVO</option>
+                <option value="GoPay">GoPay</option>
+                <option value="ShopeePay">ShopeePay</option>
+                <option value="LinkAja">LinkAja</option>
+                <option value="Transfer Bank">Transfer Bank (BCA/BRI/Mandiri/BNI)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <span class="field-label">Nominal Cepat</span>
+              <div class="amount-grid" id="topupAmountGroup">
+                <button type="button" class="amount-btn" data-amount="20000">20rb</button>
+                <button type="button" class="amount-btn is-active" data-amount="50000">50rb</button>
+                <button type="button" class="amount-btn" data-amount="100000">100rb</button>
+                <button type="button" class="amount-btn" data-amount="200000">200rb</button>
+                <button type="button" class="amount-btn" data-amount="500000">500rb</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="topupCustom">Atau Nominal Lain (Rp)</label>
+              <input
+                type="number"
+                id="topupCustom"
+                min="10000"
+                max="5000000"
+                step="1000"
+                placeholder="Contoh: 75000"
+              />
+            </div>
+
+            <div class="receipt-box">
+              <div class="receipt-line">
+                <span>Saldo masuk</span>
+                <span class="mono" id="topupBaseDisplay">Rp50.000</span>
+              </div>
+              <div class="receipt-line">
+                <span>Estimasi admin</span>
+                <span class="mono" id="topupFeeDisplay">Rp2.000</span>
+              </div>
+              <div class="receipt-line total">
+                <span>Total bayar</span>
+                <span class="mono" id="topupTotalDisplay">Rp52.000</span>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button type="button" class="btn btn-primary" id="topupAddCartBtn">Masukkan ke Draft</button>
+              <button type="button" class="btn btn-outline" id="topupWaBtn">Kirim ke WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-panel">
+          <div class="section-head tight">
+            <p class="eyebrow">All Payment</p>
+            <h2>Bayar pakai apa saja yang praktis</h2>
+            <p class="section-note">
+              Satu kasir untuk transaksi tunai maupun non-tunai—cocok buat isi saldo cepat atau pelunasan servis HP.
+            </p>
+          </div>
+
+          <div class="payment-list">
+            <article class="payment-item">
+              <div class="payment-idx mono">01</div>
+              <div>
+                <h3>QRIS Statis &amp; Dinamis</h3>
+                <p>Scan langsung dari seluruh aplikasi m-banking dan e-wallet di Indonesia tanpa perlu bawa uang pas.</p>
+              </div>
+            </article>
+
+            <article class="payment-item">
+              <div class="payment-idx mono">02</div>
+              <div>
+                <h3>Transfer Antar Bank</h3>
+                <p>Tersedia rekening operasional BCA, BRI, Mandiri, BNI, dan bank digital untuk transaksi nominal besar.</p>
+                <div class="tag-strip">
+                  <span>BCA</span><span>BRI</span><span>Mandiri</span><span>BNI</span><span>SeaBank</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="payment-item">
+              <div class="payment-idx mono">03</div>
+              <div>
+                <h3>Dompet Digital</h3>
+                <p>Dukung pembayaran dan isi ulang timbal balik untuk kebutuhan belanja online maupun transportasi.</p>
+                <div class="tag-strip">
+                  <span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>LinkAja</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="payment-item">
+              <div class="payment-idx mono">04</div>
+              <div>
+                <h3>Tunai di Konter</h3>
+                <p>Transaksi langsung di meja kasir dengan nota cetak atau rekap digital lewat WhatsApp bila diperlukan.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKSESORIS -->
+    <section class="section" id="aksesoris">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Perlengkapan Harian</p>
+            <h2>Bermacam-macam Aksesoris HP</h2>
+          </div>
+          <p class="section-note">
+            Unit dipilih berdasarkan daya tahan pakai harian—mulai dari charger fast-charging sampai proteksi layar. Wajib tes colok sebelum dibawa pulang.
+          </p>
+        </div>
+
+        <div class="tab-group margin-b" id="accessoryTabs" role="tablist" aria-label="Kategori aksesoris">
+          <button type="button" class="tab-btn is-active" data-cat="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="tab-btn" data-cat="daya" role="tab" aria-selected="false">Charger &amp; Kabel</button>
+          <button type="button" class="tab-btn" data-cat="proteksi" role="tab" aria-selected="false">Proteksi &amp; Case</button>
+          <button type="button" class="tab-btn" data-cat="audio" role="tab" aria-selected="false">Audio &amp; Lainnya</button>
+        </div>
+
+        <div class="product-grid" id="accessoryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SERVICE ANDROID, IPHONE & SOFTWARE (NAVY BAND) -->
+    <section class="section section-navy" id="service">
+      <div class="container">
+        <div class="section-head head-dark">
+          <div>
+            <p class="eyebrow eyebrow-camel">Meja Teknisi · Android &amp; iPhone</p>
+            <h2>Service Hardware &amp; Software</h2>
+          </div>
+          <p class="section-note">
+            Pengecekan awal transparan sebelum komponen dibuka. Keputusan lanjut atau batal sepenuhnya ada di tangan pemilik HP.
+          </p>
+        </div>
+
+        <div class="service-controls">
+          <div class="tab-group tab-dark" id="serviceCategoryTabs" role="tablist" aria-label="Jenis layanan servis">
+            <button type="button" class="tab-btn is-active" data-service-type="hardware" role="tab" aria-selected="true">
+              Hardware (LCD, Baterai, Mesin)
+            </button>
+            <button type="button" class="tab-btn" data-service-type="software" role="tab" aria-selected="false">
+              Software &amp; Firmware
+            </button>
+          </div>
+
+          <div class="segmented" id="deviceToggleWrap" aria-label="Pilih tipe perangkat">
+            <button type="button" class="seg-btn is-active" data-device="android">Android</button>
+            <button type="button" class="seg-btn" data-device="iphone">iPhone</button>
+          </div>
+        </div>
+
+        <div class="ledger-wrap ledger-dark">
+          <div class="ledger-head ledger-head-service" aria-hidden="true">
+            <span>Jenis Perbaikan / Keluhan</span>
+            <span>Estimasi Kerja</span>
+            <span>Garansi</span>
+            <span class="align-right">Mulai Dari</span>
+            <span class="align-right">Konsultasi</span>
+          </div>
+          <div class="ledger-body" id="serviceList" aria-live="polite"></div>
+        </div>
+
+        <div class="policy-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <p>
+            <strong>Catatan keamanan layanan software:</strong> Pembukaan kunci layar, reset FRP, maupun pemulihan iOS hanya diproses apabila pemilik dapat menunjukkan bukti kepemilikan unit yang sah (dosbook/nota/akun pribadi).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR KERJA RINGKAS -->
+    <section class="section">
+      <div class="container">
+        <div class="steps-grid">
+          <article class="step-item">
+            <span class="step-num mono">01</span>
+            <h3>Cek stok atau keluhan</h3>
+            <p>Pilih voucher, aksesoris, atau gejala HP lalu kirim ke WhatsApp agar Anda tahu kisaran biaya dan ketersediaan sebelum berangkat.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num mono">02</span>
+            <h3>Datang &amp; kerjakan di tempat</h3>
+            <p>Transaksi harian selesai hitungan menit. Servis ringan seperti ganti baterai, layar, atau pasang tempered glass umumnya dapat ditunggu.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num mono">03</span>
+            <h3>Tes unit &amp; all payment</h3>
+            <p>Setiap unit dan aksesoris dites fungsi bersama pelanggan sebelum pembayaran selesai melalui tunai, QRIS, transfer bank, atau e-wallet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & LOKASI -->
+  <footer class="site-footer" id="lokasi">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand footer-brand">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M9 20L14 8L19 20" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            <line x1="10.8" y1="16" x2="17.2" y2="16" stroke="#A8763E" stroke-width="2" />
+          </svg>
+          <span class="brand-name">AGBI CELL</span>
+        </div>
+        <p class="footer-desc">
+          Konter seluler lokal di Lemahputro, Sidoarjo. Menyediakan voucher kuota, saldo digital, aksesoris, perbaikan Android &amp; iPhone, serta dukungan software.
+        </p>
+        <a
+          href="https://maps.google.com/?q=Lemahputro,+Sidoarjo,+Jawa+Timur"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm"
+        >
+          Buka di Google Maps
+        </a>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Jam Operasional</h3>
+        <ul class="hours-list">
+          <li><span>Senin – Sabtu</span><span class="mono">08.00 – 21.00</span></li>
+          <li><span>Minggu / Libur</span><span class="mono">09.00 – 20.00</span></li>
+          <li><span>Konfirmasi Stok WA</span><span class="mono">Fast Response</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Alamat &amp; Kontak</h3>
+        <address class="footer-address">
+          Lemahputro, Kec. Sidoarjo<br />
+          Kabupaten Sidoarjo, Jawa Timur<br />
+          <a href="#top" id="footerWaLink" class="inline-link">Hubungi via WhatsApp</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> AGBI CELL Sidoarjo.</p>
+      <p class="mono footer-note">*Seluruh estimasi harga &amp; waktu pengerjaan dikonfirmasi ulang di konter.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING DRAFT BAR (MUNCUL SAAT ADA ITEM) -->
+  <button type="button" class="floating-draft" id="floatingCartBtn" hidden>
+    <span>Draft Pesanan</span>
+    <span class="floating-badge" id="floatingCartCount">0</span>
+  </button>
+
+  <!-- SLIDE-OUT CART / DRAFT WHATSAPP DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Draft pesanan WhatsApp" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2>Draft Pesanan</h2>
+        <p class="drawer-sub">Kirim rekap ini ke WhatsApp konter.</p>
+      </div>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Tutup draft">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="empty-state" id="cartEmptyState">
+        <p>Belum ada item dipilih.</p>
+        <span>Tambahkan voucher, top up saldo, atau aksesoris dari katalog di halaman utama.</span>
+      </div>
+      <ul class="cart-items" id="cartItems"></ul>
+    </div>
+
+    <div class="drawer-foot" id="cartFooter" hidden>
+      <div class="receipt-line total">
+        <span>Perkiraan Total</span>
+        <span class="mono" id="cartSubtotal">Rp0</span>
+      </div>
+
+      <div class="form-row compact">
+        <label for="cartPaymentSelect">Rencana Pembayaran</label>
+        <select id="cartPaymentSelect">
+          <option value="QRIS">QRIS (Semua Bank / E-Wallet)</option>
+          <option value="Tunai di Konter">Tunai di Konter</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="E-Wallet">E-Wallet (DANA/OVO/GoPay/ShopeePay)</option>
+        </select>
+      </div>
+
+      <div class="form-row compact">
+        <label for="cartNote">Catatan (opsional)</label>
+        <input type="text" id="cartNote" placeholder="Mis. ambil sore jam 4 / tipe HP" />
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="cartSendWaBtn">
+        Kirim Rekap ke WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
